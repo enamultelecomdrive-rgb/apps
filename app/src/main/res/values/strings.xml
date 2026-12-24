@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Enamul Telecom</string>
+    <string name="brand_name_bn">এনামুল টেলিকম</string>
+    <string name="developer_credit_bn">ডেভেলপার বাই: মোঃ এনামুল লস্কর</string>
+    <string name="tagline_subtitle">Smart shop ledger, warranty guard &amp; cloud backup</string>
+    <string name="sign_in_google">Continue with Gmail (Google)</string>
+    <string name="sign_in_subnote">Your products, customers &amp; warranties stay backed up forever</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_products">Products</string>
+    <string name="nav_customers">Customers</string>
+    <string name="nav_warranty">Warranty</string>
+    <string name="nav_staff">Backup</string>
+    <string name="notification_channel_warranty">Warranty &amp; Guarantee Alerts</string>
+    <string name="notification_channel_warranty_desc">Reminders before customer product warranties or guarantees expire</string>
+    <string name="error_no_activity">Unable to launch Google Sign-In right now. Please try again.</string>
+    <string name="error_missing_client_id">Google Sign-In configuration is missing.</string>
+    <string name="msg_whatsapp_not_installed">WhatsApp is not installed. Opening browser link instead.</string>
+    <string name="msg_sms_unavailable">No SMS app found on this device.</string>
+    <string name="msg_dialer_unavailable">No phone app found on this device.</string>
+</resources>

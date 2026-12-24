@@ -1,0 +1,6 @@
+{
+  "name": "Enamul Telecom",
+  "description": "Smart shop ledger, product inventory, customer warranty & guarantee reminder app with WhatsApp/SMS alerts, Google cloud backup, and multi-staff access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

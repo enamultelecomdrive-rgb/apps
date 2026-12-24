@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account linked via Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "email": { "type": "string", "description": "Lowercase verified Gmail address." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "photoUrl": { "type": "string", "description": "Optional Google profile photo URL." },
+        "activeShopId": { "type": "string", "description": "Optional last active shop document ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Multi-staff retail shop workspace containing inventory, customers, warranties, and ledger.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "UID of shop owner." },
+        "ownerEmail": { "type": "string", "description": "Lowercase Gmail of shop owner." },
+        "name": { "type": "string", "description": "Shop business name." },
+        "phone": { "type": "string", "description": "Shop phone number." },
+        "address": { "type": "string", "description": "Shop location address." },
+        "currencySymbol": { "type": "string", "description": "Currency symbol (default BDT ৳)." },
+        "defaultReminderDays": { "type": "integer", "description": "Default days before warranty/guarantee expiry to alert." },
+        "staffEmails": { "type": "array", "description": "Bounded list (<=25) of invited staff Gmail addresses (lowercase)." },
+        "memberUids": { "type": "array", "description": "Bounded list (<=25) of active member Firebase UIDs including owner." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "ownerEmail", "name", "phone", "address", "currencySymbol", "defaultReminderDays", "staffEmails", "memberUids", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory product with pricing, stock quantity, and default warranty/guarantee durations.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "staffEmails": { "type": "array" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "sku": { "type": "string" },
+        "buyPrice": { "type": "number" },
+        "sellPrice": { "type": "number" },
+        "stockQty": { "type": "integer" },
+        "warrantyMonths": { "type": "integer" },
+        "guaranteeMonths": { "type": "integer" },
+        "unit": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerId", "memberUids", "staffEmails", "name", "category", "sku", "buyPrice", "sellPrice", "stockQty", "warrantyMonths", "guaranteeMonths", "unit", "notes", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Shop customer profile with contact number and due/purchase balances.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "staffEmails": { "type": "array" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "dueAmount": { "type": "number" },
+        "totalPurchased": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerId", "memberUids", "staffEmails", "name", "phone", "address", "dueAmount", "totalPurchased", "notes", "createdAt", "updatedAt"]
+    },
+    "WarrantySale": {
+      "title": "WarrantySale",
+      "description": "Customer purchase record with warranty/guarantee expiration tracking and reminder history.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "staffEmails": { "type": "array" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "serialOrImei": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "unitPrice": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "coverageType": { "type": "string", "enum": ["WARRANTY", "GUARANTEE", "BOTH", "NONE"] },
+        "warrantyMonths": { "type": "integer" },
+        "guaranteeMonths": { "type": "integer" },
+        "purchaseDateMillis": { "type": "integer" },
+        "warrantyExpiryMillis": { "type": "integer" },
+        "guaranteeExpiryMillis": { "type": "integer" },
+        "reminderDaysBefore": { "type": "integer" },
+        "reminderSent": { "type": "boolean" },
+        "lastRemindedAtMillis": { "type": "integer" },
+        "lastReminderChannel": { "type": "string", "enum": ["", "WHATSAPP", "SMS", "CALL"] },
+        "notes": { "type": "string" },
+        "recordedByEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerId", "memberUids", "staffEmails", "customerId", "customerName", "customerPhone", "productId", "productName", "serialOrImei", "quantity", "unitPrice", "totalAmount", "paidAmount", "dueAmount", "coverageType", "warrantyMonths", "guaranteeMonths", "purchaseDateMillis", "warrantyExpiryMillis", "guaranteeExpiryMillis", "reminderDaysBefore", "reminderSent", "lastRemindedAtMillis", "lastReminderChannel", "notes", "recordedByEmail", "createdAt", "updatedAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Customer due/payment transaction history entry.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "staffEmails": { "type": "array" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "entryType": { "type": "string", "enum": ["PAYMENT", "DUE_ADDED", "SALE"] },
+        "amount": { "type": "number" },
+        "note": { "type": "string" },
+        "recordedByEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerId", "memberUids", "staffEmails", "customerId", "customerName", "entryType", "amount", "note", "recordedByEmail", "createdAt"]
+    },
+    "RepairJob": {
+      "title": "RepairJob",
+      "description": "Mobile servicing job card / receive token tracking device details, costs, technician, and status (no service warranty fields).",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "staffEmails": { "type": "array" },
+        "jobNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deviceModel": { "type": "string" },
+        "imei": { "type": "string" },
+        "problemType": { "type": "string" },
+        "problemDesc": { "type": "string" },
+        "lockInfo": { "type": "string" },
+        "accessoriesReceived": { "type": "string" },
+        "estimatedCost": { "type": "number" },
+        "partsCost": { "type": "number" },
+        "advancePaid": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["RECEIVED", "IN_PROGRESS", "READY", "DELIVERED", "RETURNED"] },
+        "technicianName": { "type": "string" },
+        "receivedAtMillis": { "type": "integer" },
+        "deliveryDateMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "recordedByEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerId", "memberUids", "staffEmails", "jobNumber", "customerName", "customerPhone", "deviceModel", "imei", "problemType", "problemDesc", "lockInfo", "accessoriesReceived", "estimatedCost", "partsCost", "advancePaid", "dueAmount", "status", "technicianName", "receivedAtMillis", "deliveryDateMillis", "notes", "recordedByEmail", "createdAt", "updatedAt"]
+    },
+    "ShopExpense": {
+      "title": "ShopExpense",
+      "description": "Daily shop and mobile servicing expense entry for profit calculation.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "staffEmails": { "type": "array" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "dateMillis": { "type": "integer" },
+        "note": { "type": "string" },
+        "recordedByEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerId", "memberUids", "staffEmails", "title", "category", "amount", "dateMillis", "note", "recordedByEmail", "createdAt", "updatedAt"]
+    },
+    "QuickService": {
+      "title": "QuickService",
+      "description": "Fast log entry for SIM and software services (flashing, FRP, unlock, SIM replace/reg).",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "staffEmails": { "type": "array" },
+        "serviceType": { "type": "string", "enum": ["FLASHING", "FRP_LOCK", "COUNTRY_UNLOCK", "SIM_REPLACE", "SIM_REG", "SOFTWARE_OTHER"] },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deviceOrSim": { "type": "string" },
+        "charge": { "type": "number" },
+        "cost": { "type": "number" },
+        "technicianName": { "type": "string" },
+        "dateMillis": { "type": "integer" },
+        "note": { "type": "string" },
+        "recordedByEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerId", "memberUids", "staffEmails", "serviceType", "customerName", "customerPhone", "deviceOrSim", "charge", "cost", "technicianName", "dateMillis", "note", "recordedByEmail", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile keyed by Firebase Auth UID."
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Shop workspace document with owner, invited staffEmails, and active memberUids."
+    },
+    "/shops/{shopId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Shop inventory products scoped to owner and verified staffEmails."
+    },
+    "/shops/{shopId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Shop customer records scoped to owner and verified staffEmails."
+    },
+    "/shops/{shopId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/WarrantySale" },
+      "description": "Sales and warranty/guarantee tracking records scoped to owner and verified staffEmails."
+    },
+    "/shops/{shopId}/ledger/{entryId}": {
+      "schema": { "$ref": "#/entities/LedgerEntry" },
+      "description": "Customer due/payment ledger entries scoped to owner and verified staffEmails."
+    },
+    "/shops/{shopId}/repair_jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/RepairJob" },
+      "description": "Mobile servicing job cards scoped to owner and verified staffEmails."
+    },
+    "/shops/{shopId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ShopExpense" },
+      "description": "Daily shop and servicing expense entries scoped to owner and verified staffEmails."
+    },
+    "/shops/{shopId}/quick_services/{serviceId}": {
+      "schema": { "$ref": "#/entities/QuickService" },
+      "description": "Fast SIM and software service logs scoped to owner and verified staffEmails."
+    }
+  }
+}
